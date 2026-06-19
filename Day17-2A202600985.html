@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Literature Review Assistant - Full Product & Strategy Report</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .node-active { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex">
+
+    <div class="w-64 bg-slate-950 border-r border-slate-800 p-4 flex flex-col justify-between shrink-0">
+        <div>
+            <div class="flex items-center gap-3 px-2 py-3 border-b border-slate-800 mb-6">
+                <div class="bg-blue-600 p-2 rounded-lg text-white">
+                    <i class="fa-solid fa-brain-circuit text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-sm leading-tight text-white">AI Lit Assistant</h1>
+                    <span class="text-xs text-slate-400">v1.0.0 (MVP 2026)</span>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label class="text-[10px] uppercase tracking-wider text-slate-500 font-bold block mb-2">Current Project</label>
+                <div class="bg-slate-900 border border-slate-800 rounded-lg p-2 flex items-center justify-between cursor-pointer hover:border-slate-700">
+                    <div class="flex items-center gap-2 overflow-hidden">
+                        <i class="fa-solid fa-folder text-amber-500 text-sm"></i>
+                        <span class="text-xs font-medium text-slate-200 truncate">AI Impact on EdTech Market</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down text-xs text-slate-500"></i>
+                </div>
+            </div>
+
+            <nav class="space-y-1">
+                <p class="text-[10px] uppercase font-bold text-slate-600 tracking-wider px-3 mb-2">Tổng quan & Kiến trúc</p>
+                <a href="#" onclick="switchTab('dashboard')" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-blue-600/10 text-blue-400 border border-blue-500/20" id="btn-dashboard">
+                    <i class="fa-solid fa-chart-pie w-5 text-center"></i> Dashboard Hệ Thống
+                </a>
+                <a href="#" onclick="switchTab('workflow')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-900 hover:text-slate-200" id="btn-workflow">
+                    <i class="fa-solid fa-diagram-project w-5 text-center"></i> LangGraph Agent
+                </a>
+                <a href="#" onclick="switchTab('matrix')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-900 hover:text-slate-200" id="btn-matrix">
+                    <i class="fa-solid fa-table-cells w-5 text-center"></i> Literature Matrix
+                </a>
+                <a href="#" onclick="switchTab('map')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-900 hover:text-slate-200" id="btn-map">
+                    <i class="fa-solid fa-circle-nodes w-5 text-center"></i> Knowledge Map
+                </a>
+                <a href="#" onclick="switchTab('export')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-900 hover:text-slate-200" id="btn-export">
+                    <i class="fa-solid fa-file-shield w-5 text-center"></i> Citation Guardrail
+                </a>
+
+                <p class="text-[10px] uppercase font-bold text-slate-600 tracking-wider px-3 pt-4 mb-2">Chiến lược & Validation</p>
+                <a href="#" onclick="switchTab('strategy')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-slate-900 hover:text-slate-200" id="btn-strategy">
+                    <i class="fa-solid fa-lightbulb w-5 text-center text-amber-400"></i> Lean Brainstorm
+                </a>
+            </nav>
+        </div>
+
+        <div class="border-t border-slate-800 pt-4">
+            <div class="flex items-center gap-3 px-2">
+                <div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center font-bold text-sm text-blue-400 border border-slate-700">
+                    RD
+                </div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-200">Lead Researcher</p>
+                    <p class="text-[10px] text-emerald-400 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Product Logic Verified
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex-1 flex flex-col min-w-0 overflow-y-auto p-8">
+
+        <div class="flex items-center justify-between border-b border-slate-800 pb-6 mb-8">
+            <div>
+                <h2 class="text-2xl font-bold tracking-tight text-white" id="tab-title">Project Dashboard</h2>
+                <p class="text-sm text-slate-400" id="tab-desc">Trạng thái tổng quan của corpus dữ liệu học thuật hiện tại.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="bg-slate-950 border border-slate-800 text-xs px-3 py-1.5 rounded-md text-slate-300">
+                    <i class="fa-solid fa-database text-blue-500 mr-1.5"></i> 17 Tables Verified
+                </span>
+                <span class="bg-slate-950 border border-slate-800 text-xs px-3 py-1.5 rounded-md text-slate-300">
+                    <i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i> FastAPI + pgvector
+                </span>
+            </div>
+        </div>
+
+        <div id="tab-content-dashboard" class="tab-pane space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Total Papers</p>
+                    <p class="text-2xl font-bold text-white">42 <span class="text-xs font-normal text-slate-500">papers</span></p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Vector Store</p>
+                    <p class="text-2xl font-bold text-blue-400">1,420 <span class="text-xs font-normal text-slate-500">chunks</span></p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Research Gaps</p>
+                    <p class="text-2xl font-bold text-amber-400">5 <span class="text-xs font-normal text-slate-500">detected</span></p>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Validation Health</p>
+                    <p class="text-2xl font-bold text-emerald-400">100% <span class="text-xs font-normal text-slate-500">Safe</span></p>
+                </div>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-6">
+                <h3 class="text-base font-bold text-white mb-4"><i class="fa-solid fa-layer-group text-blue-500 mr-2"></i>Cấu Trúc Hệ Thống Hiện Tại (MVP)</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+                    <div class="bg-slate-900 border border-slate-800/60 p-4 rounded-lg">
+                        <div class="font-semibold text-blue-400 mb-2">Backend (Python 3.13)</div>
+                        <ul class="space-y-1.5 text-xs text-slate-400">
+                            <li>• FastAPI + UV package manager</li>
+                            <li>•Boxed LangGraph Workflow (7 Nodes)</li>
+                            <li>• Hybrid Retrieval (Vector + Keyword)</li>
+                            <li>• Postgres + pgvector storage</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800/60 p-4 rounded-lg">
+                        <div class="font-semibold text-purple-400 mb-2">Frontend (Next.js 16)</div>
+                        <ul class="space-y-1.5 text-xs text-slate-400">
+                            <li>• App Router Structure</li>
+                            <li>• React 19 + SWR client pipeline</li>
+                            <li>• Custom matrix/graph visual interfaces</li>
+                            <li>• Tailwind v4 + shadcn/ui atoms</li>
+                        </ul>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-800/60 p-4 rounded-lg">
+                        <div class="font-semibold text-emerald-400 mb-2">DevOps & System</div>
+                        <ul class="space-y-1.5 text-xs text-slate-400">
+                            <li>• Deployment: Coolify + Docker</li>
+                            <li>• Background job state engine (7 types)</li>
+                            <li>• GitHub Actions pipeline to GHCR</li>
+                            <li>• 17 relational database tables</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-content-workflow" class="tab-pane hidden space-y-6">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h3 class="text-base font-bold text-white">Mô phỏng LangGraph 7-Node DAG Execution</h3>
+                        <p class="text-xs text-slate-400">Quy trình xử lý tuần tự có kiểm soát trạng thái dữ liệu (ResearchState).</p>
+                    </div>
+                    <button onclick="runWorkflowDemo()" id="btn-trigger-workflow" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs px-4 py-2 rounded-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Trigger Agentic Workflow
+                    </button>
+                </div>
+
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-4 p-6 bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto">
+                    <div id="node-query_planner" class="bg-slate-950 border border-slate-800 p-3 rounded-lg text-center w-full lg:w-36 border-dashed">
+                        <div class="text-[9px] uppercase font-bold text-slate-500">Node 1</div>
+                        <div class="text-xs font-semibold text-slate-300">query_planner</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-700 hidden lg:block"></i>
+                    <div id="node-search_agent" class="bg-slate-950 border border-slate-800 p-3 rounded-lg text-center w-full lg:w-36 border-dashed">
+                        <div class="text-[9px] uppercase font-bold text-slate-500">Node 2</div>
+                        <div class="text-xs font-semibold text-slate-300">search_agent</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-700 hidden lg:block"></i>
+                    <div id="node-save_screened" class="bg-slate-950 border border-slate-800 p-3 rounded-lg text-center w-full lg:w-36 border-dashed">
+                        <div class="text-[9px] uppercase font-bold text-slate-500">Node 3</div>
+                        <div class="text-xs font-semibold text-slate-300">save_screened</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-700 hidden lg:block"></i>
+                    <div id="node-matrix_extraction" class="bg-slate-950 border border-slate-800 p-3 rounded-lg text-center w-full lg:w-36 border-dashed">
+                        <div class="text-[9px] uppercase font-bold text-slate-500">Node 4</div>
+                        <div class="text-xs font-semibold text-slate-300">matrix_extract</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-700 hidden lg:block"></i>
+                    <div id="node-gap_analysis" class="bg-slate-950 border border-slate-800 p-3 rounded-lg text-center w-full lg:w-36 border-dashed">
+                        <div class="text-[9px] uppercase font-bold text-slate-500">Node 5</div>
+                        <div class="text-xs font-semibold text-slate-300">gap_analysis</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-700 hidden lg:block"></i>
+                    <div id="node-review_writer" class="bg-slate-950 border border-slate-800 p-3 rounded-lg text-center w-full lg:w-36 border-dashed">
+                        <div class="text-[9px] uppercase font-bold text-slate-500">Node 6</div>
+                        <div class="text-xs font-semibold text-slate-300">review_writer</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-slate-700 hidden lg:block"></i>
+                    <div id="node-citation_validator" class="bg-slate-950 border border-slate-800 p-3 rounded-lg text-center w-full lg:w-36 border-dashed">
+                        <div class="text-[9px] uppercase font-bold text-slate-500">Node 7</div>
+                        <div class="text-xs font-semibold text-slate-300">citation_valid</div>
+                    </div>
+                </div>
+
+                <div class="mt-6 bg-slate-900 border border-slate-800 p-4 rounded-xl">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-semibold text-slate-300 flex items-center gap-2">
+                            <i class="fa-solid fa-spinner text-blue-500" id="polling-spinner" style="display:none;"></i> Backend Job Polling Progress (useJobPolling)
+                        </span>
+                        <span class="text-[10px] bg-slate-800 px-2 py-0.5 rounded text-slate-400 font-mono" id="job-status-badge">IDLE</span>
+                    </div>
+                    <div class="w-full bg-slate-950 h-2 rounded-full overflow-hidden">
+                        <div id="job-progress-bar" class="bg-blue-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                    <p id="workflow-log" class="text-xs font-mono text-slate-500 mt-3 p-2 bg-slate-950 rounded border border-slate-800 min-h-12">
+                        > Chờ kích hoạt workflow...
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-content-matrix" class="tab-pane hidden space-y-6">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-6">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-900 border-b border-slate-800 text-slate-400 font-semibold">
+                            <th class="p-3">Paper Metadata (ID)</th>
+                            <th class="p-3">Methodology Approach</th>
+                            <th class="p-3">Dataset / Evaluation</th>
+                            <th class="p-3">Limitations Detected</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 text-slate-300">
+                        <tr>
+                            <td class="p-3 font-medium text-blue-400">Rosensweig et al. (2023)<br><span class="text-[10px] text-slate-500">ID: paper_01_chegg</span></td>
+                            <td class="p-3">Empirical financial metrics analysis & user churn tracking.</td>
+                            <td class="p-3">Chegg historical subscriber trends.</td>
+                            <td class="p-3">Lack of long-term predictive analytics metrics.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium text-blue-400">OpenAI Tech Team (2024)<br><span class="text-[10px] text-slate-500">ID: paper_02_gpt4</span></td>
+                            <td class="p-3">Zero-shot and few-shot capability evaluation on academic tasks.</td>
+                            <td class="p-3">MMLU, HumanEval benchmarks.</td>
+                            <td class="p-3">High risk of hallucinated citations without grounding database.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="tab-content-map" class="tab-pane hidden space-y-6">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-6">
+                <div class="bg-slate-900 border border-slate-800 h-80 rounded-xl flex items-center justify-center relative overflow-hidden">
+                    <div class="absolute top-1/4 left-1/4 bg-blue-950 border border-blue-500 px-3 py-1.5 rounded-full text-xs text-blue-300 shadow-lg">paper_01_chegg</div>
+                    <div class="absolute bottom-1/4 right-1/4 bg-purple-950 border border-purple-500 px-3 py-1.5 rounded-full text-xs text-purple-300 shadow-lg">paper_02_gpt4</div>
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none">
+                        <line x1="30%" y1="30%" x2="70%" y2="70%" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4" />
+                    </svg>
+                    <div class="text-amber-400 text-xs font-mono">Contradiction / Research Gap Link Detected</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-content-export" class="tab-pane hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-6">
+                    <h3 class="text-sm font-bold text-white mb-2">Sandbox Input Integration</h3>
+                    <textarea id="test-citation-text" class="w-full bg-slate-900 border border-slate-800 rounded-lg p-3 text-xs font-mono text-slate-300 h-24 mb-4">Mô hình kinh doanh bị đe dọa [paper_01_chegg], tuy nhiên một nghiên cứu chưa kiểm chứng khác [paper_99_fake_citation] lại cho rằng...</textarea>
+                    <button onclick="testGuardrail()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs py-2 rounded-lg transition">Test Guardrail Interception</button>
+                </div>
+                <div class="bg-slate-950 border border-slate-800 p-4 rounded-xl font-mono text-xs space-y-2" id="guardrail-console">
+                    <p class="text-slate-500">> System Idle. Chờ chuỗi văn bản kiểm thử...</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div id="tab-content-strategy" class="tab-pane hidden space-y-6">
+            
+            <div class="bg-amber-950/40 border border-amber-800/60 rounded-xl p-5 flex gap-4 items-start">
+                <div class="bg-amber-500/10 text-amber-400 p-2.5 rounded-lg shrink-0">
+                    <i class="fa-solid fa-lightbulb text-lg"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm font-bold text-amber-300 uppercase tracking-wide mb-1">Giả Thuyết Sinh Tử (Core Hypothesis)</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        "Người dùng (nhà nghiên cứu, sinh viên) <strong>tin tưởng và sẵn sàng trả tiền</strong> cho một trợ lý AI tự động phân nhóm phương pháp, phát hiện khoảng trống nghiên cứu (research gaps) và trích dẫn chính xác 100%, thay vì tự đọc và tổng hợp thủ công."
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+                
+                <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-red-600/10 text-red-400 text-[9px] uppercase font-bold px-3 py-1 border-b border-l border-slate-800 rounded-bl-lg">
+                        Mô hình dự kiến ban đầu
+                    </div>
+                    <div class="text-red-400 font-bold text-sm mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Full MVP Implementation
+                    </div>
+                    <div class="space-y-4 text-xs">
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800/40">
+                            <span class="font-semibold text-slate-200 block mb-1">Xây dựng hệ thống hoàn chỉnh:</span>
+                            <p class="text-slate-400 text-[11px]">Lập trình toàn bộ kết nối API nguồn học thuật, thiết kế cấu trúc 17 bảng DB, cài đặt LangGraph RAG Pipeline, và viết giao diện UI chi tiết trên Next.js 16.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-center text-[11px]">
+                            <div class="bg-slate-900 p-2 rounded border border-slate-800/60">
+                                <span class="text-slate-500 block">Thời gian</span>
+                                <span class="font-bold text-slate-300">1 - 2 Tháng</span>
+                            </div>
+                            <div class="bg-slate-900 p-2 rounded border border-slate-800/60">
+                                <span class="text-slate-500 block">Rủi ro</span>
+                                <span class="font-bold text-red-400">Rất Cao (Nếu ít user)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="xl:col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-5">
+                    <div class="text-emerald-400 font-bold text-sm mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-rocket"></i> 3 Giải Pháp Kiểm Thử Rẻ Hơn (Lean Prototypes)
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] bg-blue-500/10 text-blue-400 px-2 py-0.5 rounded font-bold">Cách 1</span>
+                                    <span class="text-[10px] text-slate-500"><i class="fa-solid fa-clock"></i> 1 ngày</span>
+                                </div>
+                                <h4 class="text-xs font-bold text-slate-200 mb-1">Wizard of Oz</h4>
+                                <p class="text-[11px] text-slate-400 leading-normal">Dựng Google Form/Landing Page hứng đề tài. Team tự dùng Perplexity/Elicit làm thủ công bản tóm tắt trả qua mail.</p>
+                            </div>
+                            <div class="border-t border-slate-800 pt-2.5 mt-3 text-[10px] text-slate-400 font-medium">
+                                <i class="fa-solid fa-bullseye text-blue-400 mr-1"></i> Test nhu cầu & đầu ra thực tế.
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] bg-purple-500/10 text-purple-400 px-2 py-0.5 rounded font-bold">Cách 2</span>
+                                    <span class="text-[10px] text-slate-500"><i class="fa-solid fa-clock"></i> 2 ngày</span>
+                                </div>
+                                <h4 class="text-xs font-bold text-slate-200 mb-1">Vibe Coding Bot</h4>
+                                <p class="text-[11px] text-slate-400 leading-normal">Lập trình bot Telegram thô sơ kết nối thẳng API Semantic Scholar và gói Gemini miễn phí trả text thuần.</p>
+                            </div>
+                            <div class="border-t border-slate-800 pt-2.5 mt-3 text-[10px] text-slate-400 font-medium">
+                                <i class="fa-solid fa-bullseye text-purple-400 mr-1"></i> Test UX dạng chat, phản hồi nhanh.
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-xl flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded font-bold">Cách 3</span>
+                                    <span class="text-[10px] text-slate-500"><i class="fa-solid fa-clock"></i> 2 ngày</span>
+                                </div>
+                                <h4 class="text-xs font-bold text-slate-200 mb-1">Figma + Pre-sell</h4>
+                                <p class="text-[11px] text-slate-400 leading-normal">Thiết kế Mockup bản đồ tri thức tương tác trên Figma. Đem đi phỏng vấn sâu và mời đặt chỗ giá 199k/tháng.</p>
+                            </div>
+                            <div class="border-t border-slate-800 pt-2.5 mt-3 text-[10px] text-slate-400 font-medium">
+                                <i class="fa-solid fa-bullseye text-amber-400 mr-1"></i> Đo lường độ sẵn sàng trả tiền.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-5">
+                <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-map-location-dot text-emerald-400"></i> Khuyến Nghị Lộ Trình Triển Khai Tinh Gọn (Action Plan)
+                </h3>
+                <div class="space-y-3 text-xs text-slate-300">
+                    <div class="flex gap-3 items-center bg-slate-900 p-3 rounded-lg border border-slate-800/50">
+                        <div class="w-6 h-6 rounded-full bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-[11px] shrink-0">1</div>
+                        <p class="text-[11px]">Phối hợp cấu trúc giao diện <strong>Cách 3 (Figma Prototype)</strong> để làm công cụ trực quan hóa ý tưởng khi trình bày thuyết trình nhóm và khảo sát định tính.</p>
+                    </div>
+                    <div class="flex gap-3 items-center bg-slate-900 p-3 rounded-lg border border-slate-800/50">
+                        <div class="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-[11px] shrink-0">2</div>
+                        <p class="text-[11px]">Chạy song song mô hình <strong>Cách 1 (Wizard of Oz)</strong> trong nhóm bạn bè và mạng lưới nghiên cứu sinh nội bộ để đánh giá chất lượng phân nhóm tài liệu trước khi tự động hóa bằng code.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-content-${tabId}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-item').forEach(el => {
+                el.classList.remove('bg-blue-600/10', 'text-blue-400', 'border', 'border-blue-500/20');
+                el.classList.add('text-slate-400');
+            });
+            const activeNav = document.getElementById(`btn-${tabId}`);
+            activeNav.classList.remove('text-slate-400');
+            activeNav.classList.add('bg-blue-600/10', 'text-blue-400', 'border', 'border-blue-500/20');
+
+            const titles = {
+                dashboard: ["Dashboard Hệ Thống", "Trạng thái tổng quan của corpus dữ liệu học thuật hiện tại."],
+                workflow: ["LangGraph Agentic Workflow", "DAG 7 bước xử lý dữ liệu học thuật đồng bộ."],
+                matrix: ["Literature Matrix View", "Dữ liệu cấu trúc so sánh trích xuất từ các bài báo đã lưu."],
+                map: ["Knowledge Graph Visualizer", "Phân tích mối quan hệ, mâu thuẫn và khoảng trống nghiên cứu."],
+                export: ["Citation Guardrail System", "Bộ quy tắc chặn trích dẫn ảo từ tầng lưu trữ Database backend."],
+                strategy: ["Lean Brainstorm & Validation Strategy", "Chiến lược khảo sát giả thuyết thị trường tinh gọn tối ưu hóa nguồn lực."]
+            };
+            document.getElementById('tab-title').innerText = titles[tabId][0];
+            document.getElementById('tab-desc').innerText = titles[tabId][1];
+        }
+
+        async function runWorkflowDemo() {
+            const nodes = ['query_planner', 'search_agent', 'save_screened', 'matrix_extraction', 'gap_analysis', 'review_writer', 'citation_validator'];
+            const logs = [
+                "> [NODE: query_planner] Đang phân tích chủ đề, sinh biến thể truy vấn...",
+                "> [NODE: search_agent] Thực hiện fan-out gọi API tìm kiếm Semantic Scholar & paperhub...",
+                "> [NODE: save_screened] Đã lưu 42 bài báo được chọn, xử lý loại bỏ trùng lặp...",
+                "> [NODE: matrix_extraction] Đang trích xuất cấu trúc dữ liệu so sánh phương pháp...",
+                "> [NODE: gap_analysis] Phân tích phát hiện khoảng trống nghiên cứu dựa trên dữ liệu nền...",
+                "> [NODE: review_writer] Khởi tạo viết nháp nội dung bài tổng quan văn liệu...",
+                "> [NODE: citation_validator] Kiểm định chéo mã trích dẫn ngoại vi đảm bảo an toàn học thuật..."
+            ];
+
+            const btn = document.getElementById('btn-trigger-workflow');
+            const spinner = document.getElementById('polling-spinner');
+            const statusBadge = document.getElementById('job-status-badge');
+            const progressBar = document.getElementById('job-progress-bar');
+            const logConsole = document.getElementById('workflow-log');
+
+            btn.disabled = true;
+            spinner.style.display = 'inline-block';
+            statusBadge.innerText = "RUNNING";
+            statusBadge.className = "text-[10px] bg-blue-500 text-white px-2 py-0.5 rounded font-mono";
+
+            nodes.forEach(n => document.getElementById(`node-${n}`).className = "bg-slate-950 border border-slate-800 p-3 rounded-lg text-center w-full lg:w-36 border-dashed");
+
+            for(let i=0; i<nodes.length; i++) {
+                const nodeEl = document.getElementById(`node-${nodes[i]}`);
+                nodeEl.className = "bg-blue-950 border border-blue-500 p-3 rounded-lg text-center w-full lg:w-36 node-active text-blue-400";
+                logConsole.innerText = logs[i];
+                progressBar.style.width = `${((i+1)/nodes.length)*100}%`;
+                await new Promise(r => setTimeout(r, 1000));
+                nodeEl.className = "bg-slate-900 border border-emerald-500 text-emerald-400 p-3 rounded-lg text-center w-full lg:w-36";
+            }
+
+            statusBadge.innerText = "COMPLETED";
+            statusBadge.className = "text-[10px] bg-emerald-500 text-white px-2 py-0.5 rounded font-mono";
+            spinner.style.display = 'none';
+            logConsole.innerText = "> [SUCCESS] Đồng bộ hóa dữ liệu trạng thái thành công.";
+            btn.disabled = false;
+        }
+
+        function testGuardrail() {
+            const text = document.getElementById('test-citation-text').value;
+            const consoleEl = document.getElementById('guardrail-console');
+            consoleEl.innerHTML = "<p class='text-blue-400'>> Đang bóc tách phân tích các thẻ trích dẫn...</p>";
+
+            setTimeout(() => {
+                if(text.includes('paper_99_fake_citation')) {
+                    consoleEl.innerHTML = `
+                        <p class='text-blue-400'>> Đang phân tích token...</p>
+                        <p class='text-amber-400'>> [paper_01_chegg] -> VALID</p>
+                        <p class='text-rose-500 font-bold'>> [CRITICAL 422] [paper_99_fake_citation] không tồn tại trong corpus của dự án!</p>
+                        <p class='text-rose-400'>> Hệ thống tự động Rollback và từ chối lưu văn bản.</p>
+                    `;
+                } else {
+                    consoleEl.innerHTML = `
+                        <p class='text-blue-400'>> Đang phân tích token...</p>
+                        <p class='text-emerald-400 font-bold'>> [SUCCESS] Toàn bộ mã trích dẫn hợp lệ. File sẵn sàng xuất ra Markdown.</p>
+                    `;
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
